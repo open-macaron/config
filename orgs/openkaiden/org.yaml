@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-macaron/macaron/main/packages/contracts/schemas/config-org.schema.json
+
+org: openkaiden
+id: 221142700
+owners: "@open-macaron/maintainers"
+concurrency: 1
+repos:
+  openshell-build-image-addons:
+    commands:
+      build: cargo build --locked --manifest-path tools/containerfile-gen/Cargo.toml
+      test: cargo test --locked --manifest-path tools/containerfile-gen/Cargo.toml
+    contribution:
+      dco: true
