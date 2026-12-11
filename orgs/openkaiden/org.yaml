@@ -11,3 +11,28 @@ repos:
       test: cargo test --locked --manifest-path tools/containerfile-gen/Cargo.toml
     contribution:
       dco: true
+
+  # The Kaiden desktop application (Electron, a pnpm monorepo with its extensions in extensions/).
+  # The kaiden environment (open-macaron/runner) builds it from the checkout and runs it, so
+  # `@macaron-bot reproduce` and `verify` can show it; `on windows` runs it on Windows with a WSL
+  # Podman machine. Unit tests only: `pnpm test` also runs the Playwright end-to-end suite. The
+  # bot's fork is the one GitHub allows per fork network, shared with the test fork axel7083/kortex.
+  kaiden:
+    runsOn: ubuntu-26.04
+    timeoutMinutes: 75
+    environment:
+      source: shared
+      name: kaiden
+      params: {}
+    platforms:
+      windows:
+        runsOn: windows-2025
+    budgets:
+      reproduce: 4.00
+      verify: 4.00
+    commands:
+      build: pnpm build
+      test: pnpm test:unit
+      lint: pnpm lint:check
+    contribution:
+      dco: true

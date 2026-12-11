@@ -48,3 +48,27 @@ repos:
       lint: pnpm lint:check
     contribution:
       dco: true
+
+  # Test fork of openkaiden/kaiden (created as kortex, before the upstream rename), to try the bot
+  # on Kaiden before it comments on the real project. Same settings as openkaiden/kaiden; it shares
+  # the bot's fork with the upstream (one fork per network).
+  kortex:
+    knowledge: openkaiden
+    runsOn: ubuntu-26.04
+    timeoutMinutes: 75
+    environment:
+      source: shared
+      name: kaiden
+      params: {}
+    platforms:
+      windows:
+        runsOn: windows-2025
+    budgets:
+      reproduce: 4.00
+      verify: 4.00
+    commands:
+      build: pnpm build
+      test: pnpm test:unit
+      lint: pnpm lint:check
+    contribution:
+      dco: true
