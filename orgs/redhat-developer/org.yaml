@@ -40,3 +40,7 @@ repos:
     commands: { build: pnpm build, test: pnpm test, lint: pnpm lint:check }
   podman-desktop-rhel-ext:
     commands: { build: pnpm build, test: pnpm test, lint: pnpm lint:check }
+  # A Go project, not an extension: the generic environment, as the extensions' one needs pnpm.
+  wslc-bridge:
+    environment: { source: shared, name: generic, params: {} }
+    commands: { build: make build, test: make test, lint: make check-fmt && make vet }
